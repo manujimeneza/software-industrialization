@@ -1,0 +1,31 @@
+@startuml h2_dashboard_diagnostico
+
+class DashBoard {
+    - id : Long
+    - titulo : String
+    - fechaGeneracion : String
+    - urlVisualizacion : String
+    - indicadores : String
+    - periodo : String
+}
+
+class Diagnostico {
+    - id : Long
+    - nombre : String
+    - version : String
+    - conclusion : String
+    - causaRaiz : String
+    - recomendacion : String
+}
+
+class DataSet {
+    - id : Long
+    - nombre : String
+    - fuente : String
+    - formato : String
+}
+
+DashBoard "1" --> "1" Diagnostico : muestra
+Diagnostico "1" --> "0..*" DataSet : analiza
+
+@enduml

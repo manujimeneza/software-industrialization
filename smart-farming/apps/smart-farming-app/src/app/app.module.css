@@ -132,3 +132,35 @@
   display: block;
   margin-bottom: 4px;
 }
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  max-width: 700px;
+  margin: 0 auto 32px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px 16px;
+  background-color: rgba(45, 106, 79, 0.2);
+  border: 1px solid var(--verde-medio);
+  border-radius: 4px;
+  color: var(--verde-acento);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tab:hover {
+  background-color: rgba(45, 106, 79, 0.4);
+}
+
+.tabActive {
+  background-color: var(--verde-medio);
+  color: var(--blanco);
+  border-color: var(--verde-claro);
+}

@@ -1,0 +1,49 @@
+@startuml h3_prediccion_planeacion
+
+enum NivelConfianza {
+    ALTO
+    MEDIO
+    BAJO
+}
+
+class Predictivo {
+    - id : Long
+    - nombre : String
+    - version : String
+    - periodoObjetivo : String
+    - valorEstimado : Double
+    - margenError : Double
+    - nivelConfianza : NivelConfianza
+}
+
+class Entrada {
+    - id : Long
+    - nombre : String
+    - descripcion : String
+}
+
+class DataSet {
+    - id : Long
+    - nombre : String
+    - fuente : String
+    - registros : Long
+}
+
+class Etapa {
+    - id : Long
+    - nombre : String
+    - orden : String
+    - descripcion : String
+}
+
+class ProyectoDeAnalitica {
+    - id : Long
+    - nombre : String
+    - fechaInicio : String
+}
+
+ProyectoDeAnalitica "1" *-- "0..*" Etapa : contiene
+Entrada "1" --> "0..*" DataSet : provee
+Predictivo "1" --> "1" Entrada : consume
+
+@enduml

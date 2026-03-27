@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><XMI xmlns:UML="href://org.omg/UML/1.3" xmi.version="1.1">
+    <XMI.header>
+        <XMI.documentation>
+            <XMI.exporter>PlantUML</XMI.exporter>
+            <XMI.exporterVersion>1.2024.8</XMI.exporterVersion>
+        </XMI.documentation>
+        <XMI.metamodel xmi.name="UML" xmi.version="1.4"/>
+    </XMI.header>
+    <XMI.content>
+        <UML:Model name="PlantUML" xmi.id="model1">
+            <UML:Namespace.ownedElement>
+                <UML:Class name="DashBoard" xmi.id="cl0002">
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : Long" visibility="private" xmi.id="att7"/>
+                        <UML:Attribute name="titulo : String" visibility="private" xmi.id="att8"/>
+                        <UML:Attribute name="fechaGeneracion : String" visibility="private" xmi.id="att9"/>
+                        <UML:Attribute name="urlVisualizacion : String" visibility="private" xmi.id="att10"/>
+                        <UML:Attribute name="indicadores : String" visibility="private" xmi.id="att11"/>
+                        <UML:Attribute name="periodo : String" visibility="private" xmi.id="att12"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Diagnostico" xmi.id="cl0003">
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : Long" visibility="private" xmi.id="att13"/>
+                        <UML:Attribute name="nombre : String" visibility="private" xmi.id="att14"/>
+                        <UML:Attribute name="version : String" visibility="private" xmi.id="att15"/>
+                        <UML:Attribute name="conclusion : String" visibility="private" xmi.id="att16"/>
+                        <UML:Attribute name="causaRaiz : String" visibility="private" xmi.id="att17"/>
+                        <UML:Attribute name="recomendacion : String" visibility="private" xmi.id="att18"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="DataSet" xmi.id="cl0004">
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : Long" visibility="private" xmi.id="att19"/>
+                        <UML:Attribute name="nombre : String" visibility="private" xmi.id="att20"/>
+                        <UML:Attribute name="fuente : String" visibility="private" xmi.id="att21"/>
+                        <UML:Attribute name="formato : String" visibility="private" xmi.id="att22"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+            </UML:Namespace.ownedElement>
+        </UML:Model>
+    </XMI.content>
+</XMI>

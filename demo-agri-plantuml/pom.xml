@@ -81,8 +81,9 @@
               </arguments>
             </configuration>
           </execution>
+          <!-- Historia Carolina — Reporte -->
           <execution>
-            <id>run-codegen</id>
+            <id>run-codegen-carolina</id>
             <phase>generate-sources</phase>
             <goals><goal>exec</goal></goals>
             <configuration>
@@ -91,10 +92,48 @@
                 <argument>-cp</argument>
                 <argument>${codegen.classes}${path.separator}${codegen.lib}/*</argument>
                 <argument>CodeGenerator</argument>
-                <argument>${project.basedir}/model/domain.xmi</argument>
+                <argument>${project.basedir}/model/h1_reporte_produccion.xmi</argument>
                 <argument>${project.basedir}/codegen/templates/Entity.java.vm</argument>
-                <argument>${project.basedir}/src/main/java/com/smartfarming/model</argument>
-                <argument>com.smartfarming.model</argument>
+                <argument>${project.basedir}/src/main/java/com/demo/taskmanager/model</argument>
+                <argument>com.demo.taskmanager.model</argument>
+              </arguments>
+            </configuration>
+          </execution>
+
+          <!-- Historia Manuela — Dashboard -->
+          <execution>
+            <id>run-codegen-manuela</id>
+            <phase>generate-sources</phase>
+            <goals><goal>exec</goal></goals>
+            <configuration>
+              <executable>java</executable>
+              <arguments>
+                <argument>-cp</argument>
+                <argument>${codegen.classes}${path.separator}${codegen.lib}/*</argument>
+                <argument>CodeGenerator</argument>
+                <argument>${project.basedir}/model/h2_dashboard_diagnostico.xmi</argument>
+                <argument>${project.basedir}/codegen/templates/Entity.java.vm</argument>
+                <argument>${project.basedir}/src/main/java/com/demo/taskmanager/model</argument>
+                <argument>com.demo.taskmanager.model</argument>
+              </arguments>
+            </configuration>
+          </execution>
+
+          <!-- Historia Wilfer — Predictivo -->
+          <execution>
+            <id>run-codegen-wilfer</id>
+            <phase>generate-sources</phase>
+            <goals><goal>exec</goal></goals>
+            <configuration>
+              <executable>java</executable>
+              <arguments>
+                <argument>-cp</argument>
+                <argument>${codegen.classes}${path.separator}${codegen.lib}/*</argument>
+                <argument>CodeGenerator</argument>
+                <argument>${project.basedir}/model/h2_dashboard_diagnostico.xmi</argument>
+                <argument>${project.basedir}/codegen/templates/Entity.java.vm</argument>
+                <argument>${project.basedir}/src/main/java/com/demo/taskmanager/model</argument>
+                <argument>com.demo.taskmanager.model</argument>
               </arguments>
             </configuration>
           </execution>

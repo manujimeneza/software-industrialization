@@ -1,12 +1,1 @@
-com/demo/taskmanager/model/Cosecha.class
-com/smartfarming/model/TipoSuelo.class
-com/smartfarming/model/Agricultor.class
-com/demo/taskmanager/model/EstadoCultivo.class
-com/smartfarming/model/Cosecha.class
-com/demo/taskmanager/model/Agricultor.class
-com/smartfarming/model/Cultivo.class
-com/demo/taskmanager/model/Cultivo.class
-com/smartfarming/model/Parcela.class
-com/demo/taskmanager/model/Parcela.class
-com/smartfarming/model/EstadoCultivo.class
-com/demo/taskmanager/model/TipoSuelo.class
+com/demo/taskmanager/SmartFarmingApplication.class

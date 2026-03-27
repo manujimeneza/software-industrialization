@@ -1,0 +1,36 @@
+@startuml h1_reporte_produccion
+
+enum EstadoReporte {
+    PENDIENTE
+    GENERADO
+    PUBLICADO
+}
+
+class Reporte {
+    - id : Long
+    - titulo : String
+    - fechaGeneracion : String
+    - formato : String
+    - descripcion : String
+    - urlArchivo : String
+    - tamanoKb : Long
+    - estado : EstadoReporte
+}
+
+class ProyectoDeAnalitica {
+    - id : Long
+    - nombre : String
+    - descripcion : String
+    - fechaInicio : String
+}
+
+class Modelo {
+    - id : Long
+    - nombre : String
+    - version : String
+}
+
+ProyectoDeAnalitica "1" --> "0..*" Reporte : genera
+ProyectoDeAnalitica "1" --> "0..*" Modelo : usa
+
+@enduml
