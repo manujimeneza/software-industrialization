@@ -1,0 +1,64 @@
+# SGC: Sistema de Gestión de Convocatorias
+Podrías presentar los requisitos de un sistema de información llamado SGC (Sistema de Gestión de
+Convocatorias) que sirve para apoyar las labores de atracción de talento en una compañía de
+desarrollo de software. Se propone incluir la siguiente lista de historias de usuario:
+- HU-SGC01: Gestionar planta de cargos
+- HU-SGC02: Detallar cargo
+- HU-SGC03: Gestionar convocatorias
+- HU-SGC04: Ver convocatorias
+- HU-SGC05: Postularse a convocatoria
+- HU-SGC06: Revisar convocatoria
+- HU-SGC07: Revisar postulación
+- HU-SGC08: Generar perfiles del candidato
+- HU-SGC09: Ver perfiles del candidato
+
+# Modelo de domino
+Podrías definir un modelo de dominio para este sistema. Para la parte de la planta de cargos el
+modelo de dominio se debe basar en las entidades en la imagen; para las demás partes del
+sistema puedes definir las entidades de dominio que consideres pertinente.
+Inicialmente no generes el script SQL para crear las tablas en la base de datos, que este proceso se
+realizará más adelante.
+El nombre de todos los atributos en la imagen es bastante explicativo, excepto el atributo
+“disposición” que se refiere a si el detalle en el formato de descripción del cargo se encuentra de
+forma vertical u horizontal.
+
+Describe el modelo en un formato tabular poniendo cada entidad en una tabla aparte y
+describiendo cada atributo (incluye una tabla con las relaciones al final).
+
+# Herramienta de modelado
+Podrías generar un diagrama de clases para este modelo en sintaxis de Mermaid
+
+https://mermaid.live/
+
+Podrías generar un diagrama de clases para este modelo en sintaxis de PlantUML
+https://www.plantuml.com/plantuml/uml/
+
+# Scripts para la creación de la BD
+Podrías generar el código SQL para crear estas clases como tablas en una base de datos Postgres
+16; recuerda poner los nombres de las tablas en plural para que quede claro que en cada tabla se
+pueden guardar varios registros.
+
+# Scripts de inserción de datos
+Podrías generar instrucciones SQL para insertar 2 registros en la tabla de cargos, uno para
+Arquitecto de Software y otro para Desarrollador Python y los registros necesarios para la tabla de
+detalles usando la información en los archivos adjuntos
+-- Subir los archivos 1-ARQ-SW.pdf y 2-PY-DEV.pdf --
+
+# Generación del backend
+Podrías crear un backend para este sistema en Python usando la versión 0.95.1 del framework
+FastAPI generando 3 archivos: uno para la conexión a la base de datos usando la librería psycopg2-
+binary, otro para un controlador que importe el primer archivo para consultar los registros de la
+tabla cargos y retorne un json con dichos registros, y un último archivo main.py que defina una
+ruta para un servicio que retorne los registros consultados e inicie un servidor con uvicorn por el
+puerto 8000
+
+# Modificación del backend
+Podrías agregar al archivo del controlador un método para definir un servicio que inserte un
+registro en la tabla cargos recibiendo un json con los datos de un cargo y al main.py agregarle la
+ruta para invocar el nuevo servicio de inserción de cargos del controlador
+
+# Generación del frontend
+Podrías crear un frontend para este sistema en Python usando la versión 2.3.3 del framework Flask
+que invoque el backend creado anteriormente, generando un controlador que definas las rutas
+que seleccionan los registros de la tabla cargos y que insertan un registro en la tabla cargos y
+generando los formularios html (templates) necesarios para listar los cargos e insertar un cargo

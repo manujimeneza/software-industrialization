@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>SGC — Planta de Cargos</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; background: #f0f2f5; }
+        h1   { color: #343a40; }
+        table { border-collapse: collapse; width: 100%; background: white;
+                border-radius: 6px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+        th, td { border: 1px solid #dee2e6; padding: 10px 14px; text-align: left; }
+        th { background-color: #495057; color: white; }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        .btn { display: inline-block; padding: 8px 16px; background: #007bff;
+               color: white; text-decoration: none; border-radius: 4px; }
+        .flash { padding: 10px 14px; background: #d4edda; color: #155724;
+                 border-radius: 4px; margin-bottom: 1rem; border: 1px solid #c3e6cb; }
+        .badge-activo   { color: #155724; background: #d4edda; padding: 2px 8px;
+                          border-radius: 10px; font-size: .85em; }
+        .badge-inactivo { color: #721c24; background: #f8d7da; padding: 2px 8px;
+                          border-radius: 10px; font-size: .85em; }
+    </style>
+</head>
+<body>
+    <h1>Planta de Cargos</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <a href="{{ url_for('nuevo_cargo') }}" class="btn">+ Nuevo Cargo</a>
+    <br><br>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Nivel</th>
+                <th>Área</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cargo in cargos %}
+            <tr>
+                <td>{{ cargo.id }}</td>
+                <td>{{ cargo.codigo }}</td>
+                <td>{{ cargo.nombre }}</td>
+                <td>{{ cargo.nivel or '—' }}</td>
+                <td>{{ cargo.area or '—' }}</td>
+                <td>
+                    {% if cargo.estado %}
+                        <span class="badge-activo">Activo</span>
+                    {% else %}
+                        <span class="badge-inactivo">Inactivo</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" style="text-align:center; color:#6c757d;">
+                No hay cargos registrados.
+            </td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

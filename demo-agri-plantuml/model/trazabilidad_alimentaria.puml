@@ -1,0 +1,164 @@
+@startuml trazabilidad_generica_dddd
+
+' ============================================================
+' CONFIGURACIÓN VISUAL
+' ============================================================
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classFontStyle bold
+
+title Sistema de Trazabilidad Genérico (DDD)\nModelo Multiindustria Parametrizable
+
+' ============================================================
+' CORE
+' ============================================================
+package "core" {
+
+abstract class ElementoTrazable {
+  # id : UUID
+  # nombre : String
+  # descripcion : String
+  # activo : Boolean
+  + generarUUID() : UUID
+}
+
+class Actividad {
+  + id : UUID
+  + nombre : String
+  + fechaInicio : DateTime
+  + fechaFin : DateTime
+  + estado : EstadoActividad
+  + observaciones : String
+  + iniciar()
+  + finalizar()
+  + agregarRegistro(r: RegistroActividad)
+}
+
+enum EstadoActividad {
+  PENDIENTE
+  EN_PROGRESO
+  COMPLETADA
+  CANCELADA
+}
+
+class RegistroActividad {
+  + id : UUID
+  + rol : TipoRol
+  + cantidad : Double
+  + unidad : String
+}
+
+enum TipoRol {
+  ENTRADA
+  SALIDA
+  RESPONSABLE
+  RECURSO
+  LUGAR
+  OBSERVADOR
+}
+
+class Proceso {
+  + id : UUID
+  + nombre : String
+  + version : String
+}
+
+}
+
+' ============================================================
+' ELEMENTOS (GENÉRICOS)
+' ============================================================
+package "elementos" {
+
+class Actor {
+  + tipo : String
+}
+
+class Lugar {
+  + tipo : String
+  + ubicacion : String
+}
+
+class Recurso {
+  + tipo : String
+  + estado : String
+}
+
+abstract class Material {
+  + cantidad : Double
+  + unidad : String
+}
+
+class MateriaPrima
+class ProductoIntermedio
+class ProductoFinal
+
+class Lote {
+  + id : UUID
+  + codigo : String
+  + origen : String
+  + fechaCreacion : Date
+}
+
+}
+
+' ============================================================
+' TRAZABILIDAD AVANZADA
+' ============================================================
+package "trazabilidad" {
+
+class Custodia {
+  + id : UUID
+  + fechaInicio : DateTime
+  + fechaFin : DateTime
+}
+
+class EventoTrazabilidad {
+  + id : UUID
+  + timestamp : DateTime
+  + tipo : String
+}
+
+class CadenaSuministro {
+  + id : UUID
+  + nombre : String
+}
+
+}
+
+' ============================================================
+' HERENCIA
+' ============================================================
+
+ElementoTrazable <|-- Actor
+ElementoTrazable <|-- Lugar
+ElementoTrazable <|-- Recurso
+ElementoTrazable <|-- Material
+
+Material <|-- MateriaPrima
+Material <|-- ProductoIntermedio
+Material <|-- ProductoFinal
+
+' ============================================================
+' RELACIONES
+' ============================================================
+
+Proceso "1" *-- "1..*" Actividad
+Actividad "1" *-- "0..*" RegistroActividad
+
+RegistroActividad --> ElementoTrazable
+RegistroActividad --> TipoRol
+
+Actividad --> EstadoActividad
+
+Material --> Lote
+
+Custodia --> Material
+Custodia --> Actor
+
+Actividad "1" *-- "0..*" EventoTrazabilidad
+
+CadenaSuministro "1" *-- "1..*" Proceso
+
+@enduml
